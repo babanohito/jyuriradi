@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寿理の今夜も寝落ちラジオ</title>
+<meta name="description" content="広島FMのポッドキャスト「寿理の今夜も寝落ちラジオ」のホームページ。タイミングよくボタンを押すと音楽になる、寝落ちセッションのミニゲーム付き。">
+<meta property="og:title" content="寿理の今夜も寝落ちラジオ">
+<meta property="og:description" content="あなたの1日の終わりにチョットだけ添い寝させてくださいね。毎週金曜22時配信。">
+<meta property="og:image" content="logo.jpg">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf6ee;--paper2:#f3ecdf;--night:#1b2150;--night2:#2a3577;--blue:#2e5bd6;--pink:#e8607f;--pink2:#f6c3cf;--star:#f4d34a;--sky:#a9d8f5;--ink:#2a2440;--sub:#665e7d;--w:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Zen Maru Gothic",system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--paper);line-height:1.8}
+a{color:inherit}
+.hand{font-family:"Yomogi","Zen Maru Gothic",cursive;font-weight:400}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.93);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;white-space:nowrap;font-size:15px}
+nav .brand img{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);object-fit:cover;background:#fff}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;font-weight:700;font-size:14px}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--pink)}
+/* hero */
+.hero{padding:44px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.hero img{width:100%;max-width:440px;display:block;margin:0 auto;border-radius:28px}
+.hero .kicker{display:inline-block;background:var(--night);color:var(--star);font-weight:700;font-size:13px;padding:3px 12px;border-radius:99px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);line-height:1.25;margin:12px 0 10px;font-weight:400}
+.hero h1 .s{display:block;font-size:.55em;color:var(--blue)}
+.hero p{font-size:17px;margin:0 0 20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border:2px solid var(--ink);border-radius:99px;background:#fff;font-weight:700;text-decoration:none;box-shadow:0 3px 0 var(--ink);transition:transform .1s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pk{background:var(--pink);color:#fff}
+.btn.nt{background:var(--night);color:#fff}
+/* sections */
+section{padding:56px 0}
+h2{font-size:clamp(28px,4vw,40px);margin:0 0 8px;font-weight:400}
+.lead{color:var(--sub);margin:0 0 24px}
+/* game */
+#game{background:radial-gradient(1200px 500px at 70% -10%,#3c4aa0 0%,var(--night) 55%,#12163a 100%);color:#eef0ff}
+#game h2{color:var(--star)}
+#game .lead{color:#c9cdf0}
+.gbox{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:28px;align-items:start}
+.stage{position:relative;width:100%;max-width:480px;margin:0 auto}
+#cv{display:block;width:100%;height:auto;border-radius:18px;border:2px solid #5a64b8;background:#161b46;touch-action:none;user-select:none;-webkit-user-select:none}
+.pads{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pad{appearance:none;border:2px solid #fff;border-radius:14px;padding:14px 0 10px;font:inherit;font-weight:900;font-size:18px;color:var(--ink);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 4px 0 rgba(0,0,0,.35);line-height:1.1}
+.pad small{display:block;font-size:11px;font-weight:700;opacity:.65;margin-top:3px}
+.pad.on{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35);filter:brightness(1.15)}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;background:rgba(18,22,58,.86);border-radius:18px}
+.overlay[hidden]{display:none}
+.overlay h3{margin:0;font-size:30px;font-weight:400;color:var(--star);line-height:1.3}
+.overlay p{margin:0;color:#dfe2ff;font-size:14px}
+.overlay .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.overlay button{appearance:none;font:inherit;font-weight:900;font-size:16px;padding:11px 22px;border-radius:99px;border:2px solid #fff;background:#fff;color:var(--night);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.overlay button.pk{background:var(--pink);color:#fff}
+.overlay .stats{display:grid;grid-template-columns:repeat(4,auto);gap:4px 16px;font-size:14px;color:#dfe2ff}
+.overlay .stats b{color:#fff;font-size:18px}
+.howto{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:18px 20px}
+.howto h3{margin:0 0 6px;font-size:18px;color:var(--star)}
+.howto ol{margin:0 0 6px;padding-left:1.3em}
+.howto li{margin:2px 0}
+kbd{font-family:inherit;font-weight:700;font-size:12px;background:#fff;color:var(--night);border-radius:5px;padding:0 6px}
+.memo{margin-top:16px;font-size:13px;color:#c9cdf0}
+.memo summary{cursor:pointer;font-weight:700;color:#fff}
+.memo ul{margin:8px 0 0;padding-left:1.2em}
+.trial{display:inline-block;font-size:12px;font-weight:700;background:var(--star);color:var(--night);border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+/* about */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}
+.fact{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:12px 16px}
+.fact small{display:block;color:var(--sub);font-size:12px}
+.fact b{font-size:20px}
+.quote{background:var(--night);color:#eef0ff;border-radius:20px;padding:22px 24px;font-size:18px;position:relative}
+.quote .hand{font-size:22px;color:var(--star)}
+/* profile */
+#profile{background:var(--paper2)}
+.prof{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.prof .name{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:18px;text-align:center}
+.prof .name .av{width:110px;height:110px;border-radius:50%;margin:0 auto 8px;background:var(--pink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;border:2px solid var(--ink)}
+.prof .name h3{margin:0;font-size:26px;font-weight:400}
+.prof .name p{margin:0;color:var(--sub);font-size:13px}
+.prof ul.pts{margin:0 0 14px;padding:0;list-style:none}
+.prof ul.pts li{padding:8px 0 8px 26px;border-bottom:1px dashed #cfc4b3;position:relative}
+.prof ul.pts li::before{content:"★";position:absolute;left:2px;color:var(--star);-webkit-text-stroke:1px var(--ink)}
+.songs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.songs span{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:3px 14px;font-weight:700;font-size:14px}
+.src{font-size:12px;color:var(--sub)}
+/* episodes */
+.eps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ep{display:flex;flex-direction:column;gap:4px;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;text-decoration:none;transition:transform .1s}
+.ep:hover{transform:translateY(-2px)}
+.ep .meta{font-size:12px;color:var(--sub);display:flex;gap:10px}
+.ep .no{font-weight:900;color:var(--pink)}
+.ep h3{margin:0;font-size:16px;line-height:1.5}
+.ep .song{font-size:13px;color:var(--blue);font-weight:700}
+.note{font-size:12px;color:var(--sub);margin-top:14px}
+/* mail */
+.mailbox{display:flex;justify-content:space-between;align-items:center;gap:24px;background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:24px;padding:26px 28px}
+.mailbox h2{color:#fff}
+.mailbox p{margin:0}
+.mailbox .btns{flex:none}
+footer{padding:28px 0 40px;text-align:center;font-size:13px;color:var(--sub)}
+footer small{display:block;margin-top:4px}
+@media (max-width:820px){
+  nav ul{display:none}
+  .hero .wrap,.gbox,.prof{grid-template-columns:1fr}
+  .hero img{max-width:300px}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+  .eps{grid-template-columns:1fr}
+  .mailbox{flex-direction:column;align-items:flex-start}
+  .prof .name{display:flex;gap:16px;align-items:center;text-align:left}
+  .prof .name .av{margin:0;width:80px;height:80px;font-size:34px;flex:none}
+}
+@media (max-width:640px){
+  section{padding:40px 0}
+  .fact b{font-size:16px}
+  .fact{padding:10px 12px}
+  .overlay h3{font-size:24px}
+  .overlay .intro-p{display:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.jpg" alt="">寿理の今夜も寝落ちラジオ</a>
+  <ul>
+    <li><a href="#game">ねおちセッション</a></li>
+    <li><a href="#about">番組について</a></li>
+    <li><a href="#profile">寿理って？</a></li>
+    <li><a href="#episodes">エピソード</a></li>
+    <li><a href="#mail">おたより</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img src="logo.jpg" alt="寿理の今夜も寝落ちラジオ 番組アートワーク">
+    <div>
+      <span class="kicker">広島FM ポッドキャスト ／ 毎週金曜 22時</span>
+      <h1 class="hand">寿理の<span class="s">今夜も寝落ちラジオ</span></h1>
+      <p>広島をホームに、ギター弾き語りで歌を紡ぐ寿理の、1日の終わりにチョットだけ添い寝するポッドキャスト。毎回の最後には「今夜の寝落ちソング」も。</p>
+      <div class="btns">
+        <a class="btn pk" href="https://hiroshimafm.podcast.sonicbowl.cloud/podcast/4b0a69c5-2ffb-40c5-83a1-86bf580410b5/" target="_blank" rel="noopener">▶ 番組を聴く</a>
+        <a class="btn nt" href="#game">♪ ねおちセッションで遊ぶ</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="game">
+  <div class="wrap">
+    <h2 class="hand">ねおちセッション<span class="trial">試作版</span></h2>
+    <p class="lead">降ってくる音に合わせて、4つのボタンをタイミングよく押すと、ギターの音が重なって1曲になります。うまく弾けたら、ぐっすり寝落ち。</p>
+    <div class="gbox">
+      <div>
+        <div class="stage">
+          <canvas id="cv" width="480" height="520" aria-label="ねおちセッションのゲーム画面"></canvas>
+          <div class="overlay intro" id="ov">
+            <h3 class="hand" id="ovT">ねおちセッション</h3>
+            <p class="intro-p" id="ovP">音が鳴ります。音量に気をつけてね。</p>
+            <div class="stats" id="ovS" hidden></div>
+            <div class="row" id="ovB">
+              <button class="pk" data-lv="easy">やさしい</button>
+              <button data-lv="normal">ふつう</button>
+            </div>
+          </div>
+        </div>
+        <div class="pads" id="pads"></div>
+      </div>
+      <div class="howto">
+        <h3>あそびかた</h3>
+        <ol>
+          <li>「やさしい」か「ふつう」を選ぶと、4拍のカウントのあと曲が始まります。</li>
+          <li>上から降りてくる丸が線に重なったら、同じ列のボタンを押します。パソコンは <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> キーでも押せます。</li>
+          <li>押せた音はギターで鳴り、伴奏と合わさって曲になります。外すとその音は鳴りません。</li>
+          <li>最後まで弾くと、どれだけ寝落ちできたか分かります。</li>
+        </ol>
+        <details class="memo">
+          <summary>この試作について（音源は仮です）</summary>
+          <ul>
+            <li>いまの曲と音は、ブラウザの中で作っている仮のもの（オリジナルの短い曲・ギター風の音・伴奏）です。</li>
+            <li>本番では、寿理さんの曲の伴奏に合わせて、ボタンを押すと寿理さんのギターや声の音が鳴る形を考えています。</li>
+            <li>曲・ボタンの数・難しさ・長さ（いまは約1分）は、相談して決めたいところです。</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="hand">番組について</h2>
+    <p class="lead">広島FM がお届けするポッドキャスト。2025年9月にスタートしました。</p>
+    <div class="facts">
+      <div class="fact"><small>配信</small><b>毎週金曜 22時</b></div>
+      <div class="fact"><small>1回の長さ</small><b>15〜18分</b></div>
+      <div class="fact"><small>エピソード</small><b>第66回まで</b><small>2026年12月時点</small></div>
+    </div>
+    <div class="quote">
+      <span class="hand">「あなたの1日の終わりにチョットだけ添い寝させてくださいね。」</span><br>
+      <small>1人称は“じゅ”。おしゃべりのあとは、毎回「今夜の寝落ちソング」でおやすみなさい。</small>
+    </div>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="wrap">
+    <h2 class="hand">寿理って？</h2>
+    <p class="lead">広島をホームに活動するシンガーソングライター。</p>
+    <div class="prof">
+      <div class="name">
+        <div class="av hand">寿</div>
+        <div><h3 class="hand">寿理 <small style="font-size:14px">じゅり</small></h3><p>シンガーソングライター／広島県出身</p></div>
+      </div>
+      <div>
+        <ul class="pts">
+          <li>2006年2月17日生まれ。小学5年でギターを独学で始め、中学2年から曲を作りはじめる。オリジナル曲は100曲ほど。</li>
+          <li>SNS に投稿した弾き語り動画とハスキーボイスで注目を集める。</li>
+          <li>高校生のころに広島交響楽団と共演。2025年にはマツダスタジアムでカープ戦の試合前に国歌を歌った。</li>
+          <li>広島FM では、このポッドキャストのほか「寿理ももラジオ」も担当。</li>
+          <li>夢はアニメの主題歌を手がけること。</li>
+        </ul>
+        <div class="songs"><span>夾竹桃</span><span>空とあたし</span><span>キミノオト（2026年6月）</span></div>
+        <div class="btns" style="margin-bottom:12px">
+          <a class="btn" href="https://x.com/jyuri217hobby" target="_blank" rel="noopener">寿理の X（@jyuri217hobby）</a>
+        </div>
+        <p class="src">プロフィールは次の記事をもとにまとめました：<a href="https://www.daily.co.jp/gossip/2026/07/31/0020652339.shtml" target="_blank" rel="noopener">デイリースポーツ（2026年7月31日）</a>、<a href="https://www.chugoku-np.co.jp/articles/-/400036" target="_blank" rel="noopener">中国新聞</a>。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="episodes">
+  <div class="wrap">
+    <h2 class="hand">最近のエピソード</h2>
+    <p class="lead">気になる回からどうぞ。その回の「寝落ちソング」も書いておきます。</p>
+    <div class="eps" id="eps"></div>
+    <p class="note">2026年12月23日時点の配信一覧より。ほかの回は番組ページや各アプリで聴けます。</p>
+  </div>
+</section>
+
+<section id="mail">
+  <div class="wrap">
+    <div class="mailbox">
+      <div>
+        <h2 class="hand">おたより募集中</h2>
+        <p>番組の感想は「#寿理ラジ」をつけてコメントしてくれると嬉しいです。メッセージフォームからも送れます。</p>
+      </div>
+      <div class="btns">
+        <a class="btn" href="https://forms.gle/t39aVCB3f5bXWMbd9" target="_blank" rel="noopener">メッセージフォーム</a>
+        <a class="btn" href="https://x.com/search?q=%23%E5%AF%BF%E7%90%86%E3%83%A9%E3%82%B8" target="_blank" rel="noopener">#寿理ラジ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  寿理の今夜も寝落ちラジオ ／ 広島FM
+  <small>このページは番組の非公式なお遊びページ（試作）です。</small>
+</footer>
+
+<script>
+const EPS=[["66", "寿理、ライブの直前はどうでもいいことを喋る。", "2026-12-18", "17分", "「GYUNGYUNラジオのうた」", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/4b0a69c5-2ffb-40c5-83a1-86bf580410b5/episode/f9429fb9-e226-4c82-92d5-67364b425b42/"], ["65", "寿理、屋形さんと社長の間に体育座りする。", "2026-12-11", "17分", "「多分明日別れる」", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/4b0a69c5-2ffb-40c5-83a1-86bf580410b5/episode/33eeb9b1-f727-494f-b293-9bac3c789438/"], ["64", "寿理、犬がいれば友達は要らない。", "2026-12-04", "14分", "「片想いのキャワイイうた（仮）」", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/4b0a69c5-2ffb-40c5-83a1-86bf580410b5/episode/2bba81b2-5ad2-4959-9ac1-8c3b7b7b2d24/"], ["63", "寿理、９ジラジレギュラーになる。", "2026-11-27", "15分", "「ラジヲ」", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/4b0a69c5-2ffb-40c5-83a1-86bf580410b5/episode/1b38459a-008a-4efa-b800-31b91b7cd674/"], ["62", "寿理、12月ワンマンへの思いを語る。HFM大運動会に負けない！", "2026-11-20", "16分", "「キミノオト」", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/4b0a69c5-2ffb-40c5-83a1-86bf580410b5/episode/4163b34c-beca-46e6-9b38-fcd5c3b45fd2/"], ["61", "寿理、大盛況のポッドキャストマルシェを振り返る。", "2026-11-13", "16分", "「寿理ラジのテーマ」", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/4b0a69c5-2ffb-40c5-83a1-86bf580410b5/episode/2d2b67d9-3650-48e8-911a-4580ef16ddf7/"], ["60", "寿理、あふれる牡蠣愛のうたを作る。", "2026-11-06", "16分", "「％（パーセント）」", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/4b0a69c5-2ffb-40c5-83a1-86bf580410b5/episode/5b46493b-d817-4265-bc80-a3234f693d2a/"], ["59", "寿理、歌う、作る、描く、占う、相談に乗る。", "2026-10-30", "16分", "「＝（イコール）」", "https://hiroshimafm.podcast.sonicbowl.cloud/podcast/4b0a69c5-2ffb-40c5-83a1-86bf580410b5/episode/691598ca-16a8-45e0-a043-dc62f706f7ef/"]];
+document.getElementById('eps').innerHTML=EPS.map(([no,t,d,len,song,url])=>
+  `<a class="ep" href="${url}" target="_blank" rel="noopener"><div class="meta"><span class="no">第${no}回</span><span>${d.replace(/-/g,'.')}</span><span>${len}</span></div><h3>${t}</h3>${song?`<div class="song">♪ 今夜の寝落ちソング：${song}</div>`:''}</a>`).join('');
+
+/* ===== ねおちセッション ===== */
+// 曲データ（本番ではここを寿理さんの曲に差し替える）
+const SONG={
+  bpm:80,
+  chords:["G","D","Em","C","G","D","C","D", "Em","C","G","D","Em","C","Am","D", "C","D","Bm","Em","C","D","G","G"],
+  charts:{
+    easy:  ["q","r","m","h","q","r","m","h2", "q","m","r","q","m","r","d","h2", "q","r","m","q","r","m","h","w"],
+    normal:["q","e1","m","e2","q","e1","c2","h2", "e2","e3","e1","s","e2","e3","e1","c2", "e1","e2","e3","s","e1","e2","c2","w"]
+  },
+  speed:{easy:250,normal:320}
+};
+const PAT={ // [拍, 列]
+  q:[[0,0],[1,1],[2,2],[3,3]], r:[[0,3],[1,2],[2,1],[3,0]], m:[[0,0],[1,2],[2,1],[3,3]],
+  h:[[0,0],[2,2]], h2:[[0,1],[2,3]], d:[[0,0],[1,1],[2,2]], w:[[0,0]],
+  e1:[[0,0],[1,1],[1.5,2],[2,3],[3,2]], e2:[[0,0],[.5,1],[1,2],[2,3],[2.5,2],[3,1]],
+  e3:[[0,3],[1,2],[1.5,1],[2,0],[3,1],[3.5,2]], c2:[[0,0],[0,3],[2,1],[2,2]], s:[[0,0],[0,2],[1.5,3],[2,1],[3,2]]
+};
+const LANES=[{n:"月",k:"D",c:"#f4d34a"},{n:"星",k:"F",c:"#a9d8f5"},{n:"雲",k:"J",c:"#ffffff"},{n:"花",k:"K",c:"#f6a5b8"}];
+const KEYS={d:0,f:1,j:2,k:3,"1":0,"2":1,"3":2,"4":3};
+const PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function chordTones(name){ // 4列＝根音・3度・5度・オクターブ
+  const minor=name.endsWith("m"); let r=48+PC[name[0]]; if(r<53) r+=12;
+  return [r, r+(minor?3:4), r+7, r+12];
+}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+
+const cv=document.getElementById('cv'), g=cv.getContext('2d');
+const W=480,H=520,HITY=440,LW=W/4;
+(function(){const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);})();
+const padsEl=document.getElementById('pads');
+LANES.forEach((l,i)=>{const b=document.createElement('button');b.className='pad';b.style.background=l.c;b.innerHTML=`${l.n}<small>${l.k}</small>`;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();press(i);});padsEl.appendChild(b);});
+const pads=[...padsEl.children];
+
+let ctx=null, master=null, verb=null, ksCache={};
+function initAudio(){
+  if(ctx) return;
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  // 余韻（簡単なリバーブ）
+  const len=ctx.sampleRate*2.4, ir=ctx.createBuffer(2,len,ctx.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);}
+  verb=ctx.createConvolver(); verb.buffer=ir;
+}
+function newMaster(){
+  if(master){try{master.gain.setTargetAtTime(0,ctx.currentTime,.05);const m=master;setTimeout(()=>m.disconnect(),400);}catch(e){}}
+  master=ctx.createGain(); master.gain.value=.9;
+  const comp=ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+  const wet=ctx.createGain(); wet.gain.value=.35; master.connect(verb); verb.connect(wet); wet.connect(ctx.destination);
+}
+function ksBuffer(f){ // ギター風（Karplus-Strong）
+  const key=Math.round(f*10); if(ksCache[key]) return ksCache[key];
+  const sr=ctx.sampleRate, n=Math.round(sr*2.2), buf=ctx.createBuffer(1,n,sr), d=buf.getChannelData(0);
+  const p=Math.max(2,Math.round(sr/f)), ring=new Float32Array(p);
+  for(let i=0;i<p;i++) ring[i]=(Math.random()*2-1)*.8;
+  let idx=0;
+  for(let i=0;i<n;i++){const nx=(idx+1)%p; const v=(ring[idx]+ring[nx])*.5*.996; d[i]=ring[idx]; ring[idx]=v; idx=nx;}
+  return ksCache[key]=buf;
+}
+function pluck(m,t,vel=1){
+  const s=ctx.createBufferSource(); s.buffer=ksBuffer(hz(m));
+  const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2600+vel*1400;
+  const gn=ctx.createGain(); gn.gain.setValueAtTime(.55*vel,t); gn.gain.exponentialRampToValueAtTime(.001,t+2.1);
+  s.connect(lp); lp.connect(gn); gn.connect(master); s.start(t); s.stop(t+2.2);
+}
+function pad(tones,t,dur){
+  tones.slice(0,3).forEach(m=>[-6,6].forEach(det=>{
+    const o=ctx.createOscillator(); o.type='triangle'; o.frequency.value=hz(m-12); o.detune.value=det;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=900;
+    const gn=ctx.createGain(); gn.gain.setValueAtTime(0,t); gn.gain.linearRampToValueAtTime(.028,t+.5);
+    gn.gain.setValueAtTime(.028,t+dur-.3); gn.gain.linearRampToValueAtTime(0,t+dur+.4);
+    o.connect(lp); lp.connect(gn); gn.connect(master); o.start(t); o.stop(t+dur+.5);
+  }));
+}
+function bass(m,t,dur){
+  const o=ctx.createOscillator(); o.type='sine'; o.frequency.value=hz(m-24);
+  const gn=ctx.createGain(); gn.gain.setValueAtTime(0,t); gn.gain.linearRampToValueAtTime(.22,t+.02); gn.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(gn); gn.connect(master); o.start(t); o.stop(t+dur+.05);
+}
+function kick(t,v=1){
+  const o=ctx.createOscillator(); o.frequency.setValueAtTime(110,t); o.frequency.exponentialRampToValueAtTime(42,t+.18);
+  const gn=ctx.createGain(); gn.gain.setValueAtTime(.32*v,t); gn.gain.exponentialRampToValueAtTime(.001,t+.3);
+  o.connect(gn); gn.connect(master); o.start(t); o.stop(t+.32);
+}
+let noiseBuf=null;
+function shaker(t,v=1){
+  if(!noiseBuf){noiseBuf=ctx.createBuffer(1,ctx.sampleRate*.2,ctx.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;}
+  const s=ctx.createBufferSource(); s.buffer=noiseBuf;
+  const hp=ctx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=6000;
+  const gn=ctx.createGain(); gn.gain.setValueAtTime(.05*v,t); gn.gain.exponentialRampToValueAtTime(.001,t+.08);
+  s.connect(hp); hp.connect(gn); gn.connect(master); s.start(t); s.stop(t+.1);
+}
+function click(t,hi){
+  const o=ctx.createOscillator(); o.type='sine'; o.frequency.value=hi?1320:880;
+  const gn=ctx.createGain(); gn.gain.setValueAtTime(.12,t); gn.gain.exponentialRampToValueAtTime(.001,t+.08);
+  o.connect(gn); gn.connect(master); o.start(t); o.stop(t+.1);
+}
+
+// ゲームの状態
+let G=null;
+const JP=.07, JG=.15; // 判定（秒）
+function start(lv){
+  initAudio(); if(ctx.state==='suspended') ctx.resume();
+  newMaster();
+  const spb=60/SONG.bpm, T0=ctx.currentTime+.3+4*spb; // 4拍のカウント
+  const notes=[];
+  SONG.charts[lv].forEach((p,bar)=>{
+    const tones=chordTones(SONG.chords[bar]);
+    PAT[p].forEach(([b,l])=>notes.push({t:T0+(bar*4+b)*spb,l,m:tones[l]+12,st:0}));
+  });
+  notes.sort((a,b)=>a.t-b.t);
+  // 伴奏をまとめて予約
+  for(let i=0;i<4;i++) click(T0-(4-i)*spb,i===0);
+  SONG.chords.forEach((c,bar)=>{
+    const t=T0+bar*4*spb, tones=chordTones(c), last=bar===SONG.chords.length-1;
+    pad(tones,t,last?6:4*spb);
+    bass(tones[0],t,last?4:spb*1.9); if(!last) bass(tones[0]+7,t+2*spb,spb*1.9);
+    if(!last){kick(t); kick(t+2*spb,.7); for(let e=1;e<8;e+=2) shaker(t+e*spb/2,.8);}
+  });
+  const end=T0+SONG.chords.length*4*spb;
+  G={lv,notes,T0,spb,end,speed:SONG.speed[lv],perfect:0,good:0,miss:0,combo:0,maxc:0,fx:[],msg:null,stars:G?G.stars:makeStars(),over:false};
+  hideOv();
+}
+function makeStars(){const a=[];for(let i=0;i<60;i++)a.push({x:Math.random()*W,y:Math.random()*(HITY-40),r:Math.random()*1.4+.3,p:Math.random()*6});return a;}
+function judge(n,dt){
+  const ad=Math.abs(dt);
+  n.st=ad<=JP?1:2;
+  if(n.st===1)G.perfect++; else G.good++;
+  G.combo++; G.maxc=Math.max(G.maxc,G.combo);
+  G.msg={t:performance.now(),s:n.st===1?"ぴったり":"いいね",l:n.l};
+  G.fx.push({x:n.l*LW+LW/2,y:HITY,t:performance.now(),c:LANES[n.l].c});
+  if(G.stars.length<140) G.stars.push({x:Math.random()*W,y:Math.random()*(HITY-60),r:Math.random()*1.6+.6,p:Math.random()*6,born:performance.now()});
+}
+function press(l){
+  pads[l].classList.add('on'); setTimeout(()=>pads[l].classList.remove('on'),90);
+  if(!ctx) return;
+  const now=ctx.currentTime;
+  if(!G||G.over){ // 遊んでいないときは自由に鳴らせる
+    if(ctx){if(!master)newMaster(); pluck(chordTones("G")[l]+12,now,.6);} return;
+  }
+  let best=null,bd=1e9;
+  for(const n of G.notes){ if(n.st||n.l!==l) continue; const d=Math.abs(n.t-now); if(d<bd){bd=d;best=n;} if(n.t-now>JG) break; }
+  if(best&&bd<=JG){ judge(best,now-best.t); pluck(best.m,now,best.st===1?1:.8); }
+  else { // 空振りは小さく鳴らす
+    const bar=Math.max(0,Math.min(SONG.chords.length-1,Math.floor((now-G.T0)/(4*G.spb))));
+    pluck(chordTones(SONG.chords[bar])[l]+12,now,.25);
+  }
+}
+addEventListener('keydown',e=>{ if(e.repeat||e.metaKey||e.ctrlKey) return; const l=KEYS[e.key.toLowerCase()]; if(l!==undefined&&G&&!G.over){e.preventDefault();press(l);} else if(l!==undefined&&ctx){press(l);} });
+cv.addEventListener('pointerdown',e=>{ if(!G||G.over) return; const r=cv.getBoundingClientRect(); const l=Math.floor((e.clientX-r.left)/r.width*4); if(l>=0&&l<4){e.preventDefault();press(l);} });
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&G&&!G.over){ G.over=true; newMaster(); showOv('おやすみ中断','画面を離れたので止めました。',null); } });
+
+const ov=document.getElementById('ov'),ovT=document.getElementById('ovT'),ovP=document.getElementById('ovP'),ovS=document.getElementById('ovS'),ovB=document.getElementById('ovB');
+ovB.addEventListener('click',e=>{const b=e.target.closest('button'); if(b) start(b.dataset.lv);});
+function hideOv(){ov.hidden=true;}
+function showOv(t,p,stats){
+  ov.hidden=false; ov.classList.remove('intro'); ovT.textContent=t; ovP.textContent=p; ovP.className='';
+  if(stats){ovS.hidden=false; ovS.innerHTML=stats;} else ovS.hidden=true;
+  ovB.innerHTML='<button class="pk" data-lv="easy">やさしい</button><button data-lv="normal">ふつう</button>';
+}
+function finish(){
+  G.over=true;
+  const tot=G.notes.length, sc=Math.round((G.perfect+G.good*.6)/tot*100);
+  const [t,p]=sc>=95?["ぐっすり寝落ち","最後まで気持ちよく弾けました。おやすみなさい。"]:sc>=80?["すやすや","いい感じ。もうまぶたが重たいはず。"]:sc>=60?["うとうと","あと少しで眠れそう。もう1曲どう？"]:["まだ眠れない…","目がさえちゃった。もう1回弾いてみよう。"];
+  showOv(t,`ねおち度 ${sc}%（${G.lv==='easy'?'やさしい':'ふつう'}）`,
+    `<span>ぴったり</span><b>${G.perfect}</b><span>いいね</span><b>${G.good}</b><span>ミス</span><b>${G.miss}</b><span>最大コンボ</span><b>${G.maxc}</b>`);
+}
+
+// 描画
+function draw(){
+  requestAnimationFrame(draw);
+  const now=ctx?ctx.currentTime:0, pnow=performance.now();
+  const prog=G?Math.max(0,Math.min(1,(now-G.T0)/(G.end-G.T0))):0;
+  // 空：進むほど夜が深くなる
+  const sky=g.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,`rgb(${40-prog*24|0},${52-prog*34|0},${120-prog*62|0})`); sky.addColorStop(1,'#12163a');
+  g.fillStyle=sky; g.fillRect(0,0,W,H);
+  const stars=G?G.stars:(draw.st||(draw.st=makeStars()));
+  for(const s of stars){ const a=.35+.35*Math.sin(pnow/700+s.p); g.fillStyle=`rgba(255,246,200,${s.born?Math.min(1,(pnow-s.born)/400)*a+.2:a})`; g.beginPath(); g.arc(s.x,s.y,s.r,0,7); g.fill(); }
+  // 月がのぼる
+  const my=330-prog*250, mx=390;
+  g.save(); g.beginPath(); g.rect(0,0,W,H); g.arc(mx+11,my-7,23,0,7,true); g.clip('evenodd');
+  g.globalAlpha=.9; g.fillStyle='#f4d34a'; g.beginPath(); g.arc(mx,my,26,0,7); g.fill(); g.restore();
+  // 列
+  for(let i=0;i<4;i++){ g.fillStyle=i%2?'rgba(255,255,255,.035)':'rgba(255,255,255,.06)'; g.fillRect(i*LW,0,LW,H); }
+  // 判定線
+  g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=2; g.beginPath(); g.moveTo(0,HITY); g.lineTo(W,HITY); g.stroke();
+  for(let i=0;i<4;i++){ const x=i*LW+LW/2; g.strokeStyle=LANES[i].c; g.lineWidth=3; g.beginPath(); g.arc(x,HITY,24,0,7); g.stroke();
+    g.fillStyle='rgba(255,255,255,.7)'; g.font='700 13px "Zen Maru Gothic",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(LANES[i].k,x,HITY+46); }
+  if(G){
+    // ノート
+    for(const n of G.notes){
+      if(n.st) continue;
+      const dt=n.t-now;
+      if(!G.over&&dt<-JG){ n.st=3; G.miss++; G.combo=0; G.msg={t:pnow,s:"ミス",l:n.l}; continue; }
+      const y=HITY-dt*G.speed; if(y<-30) break; if(y>H+30) continue;
+      const x=n.l*LW+LW/2;
+      g.fillStyle=LANES[n.l].c; g.beginPath(); g.arc(x,y,21,0,7); g.fill();
+      g.fillStyle='#1b2150'; g.font='900 17px "Zen Maru Gothic",sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(LANES[n.l].n,x,y+1);
+    }
+    // 光
+    G.fx=G.fx.filter(f=>pnow-f.t<450);
+    for(const f of G.fx){ const k=(pnow-f.t)/450; g.strokeStyle=f.c; g.globalAlpha=1-k; g.lineWidth=4; g.beginPath(); g.arc(f.x,f.y,24+k*34,0,7); g.stroke(); g.globalAlpha=1; }
+    // カウント
+    if(now<G.T0&&!G.over){ const c=Math.ceil((G.T0-now)/G.spb); g.fillStyle='#fff'; g.font='400 64px "Yomogi",sans-serif'; g.textAlign='center'; g.fillText(c>4?'':String(5-c),W/2,200); }
+    // 判定の文字
+    if(G.msg&&pnow-G.msg.t<500){ g.globalAlpha=1-(pnow-G.msg.t)/500; g.fillStyle=G.msg.s==="ミス"?'#9aa0c8':'#fff'; g.font='400 26px "Yomogi",sans-serif'; g.textAlign='center'; g.fillText(G.msg.s,G.msg.l*LW+LW/2,HITY-60); g.globalAlpha=1; }
+    // 上の表示（音符より手前）
+    g.fillStyle='rgba(18,22,58,.75)'; g.fillRect(0,0,W,46);
+    g.fillStyle='rgba(255,255,255,.9)'; g.font='700 14px "Zen Maru Gothic",sans-serif'; g.textAlign='left'; g.textBaseline='top';
+    g.fillText(`コンボ ${G.combo}`,14,8);
+    g.fillStyle='rgba(255,255,255,.18)'; g.fillRect(14,30,W-28,5); g.fillStyle='#f4d34a'; g.fillRect(14,30,(W-28)*prog,5);
+    if(!G.over&&now>G.end+1.2) finish();
+  }
+}
+draw();
+</script>
+</body>
+</html>
