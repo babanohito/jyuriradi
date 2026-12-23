@@ -182,7 +182,7 @@ footer small{display:block;margin-top:4px}
         <ol>
           <li>「やさしい」か「ふつう」を選ぶと、4拍のカウントのあと曲が始まります。</li>
           <li>上から降りてくる丸が線に重なったら、同じ列のボタンを押します。パソコンは <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> キーでも押せます。</li>
-          <li>押せている間は演奏がくっきり。外すと演奏がこもって、水の中で聞いているような音になります。次にうまく押せると、またくっきり戻ります。</li>
+          <li>押せている間は演奏がくっきり。外すと演奏がこもって、水の中で聞いているような音になります。2回続けてうまく押せると、またくっきり戻ります。</li>
           <li>最後まで弾くと、どれだけ寝落ちできたか分かります。</li>
         </ol>
         <details class="memo">
@@ -418,14 +418,14 @@ function click(t,hi){
   o.connect(gn); gn.connect(ctx.destination); o.start(t); o.stop(t+.1);
 }
 function stopLive(){ if(!live) return; const l=live; live=null; try{l.out.gain.setTargetAtTime(0,ctx.currentTime,.05);}catch(e){} setTimeout(()=>{try{l.vs.stop();l.bs.stop();}catch(e){} l.out.disconnect();},400); }
-// 演奏トラックの聞こえ方：くっきり ⇔ こもる
-const CLEAR=18000, MUFF=420;
-function setClear(on){
-  if(!live||live.clear===on) return; live.clear=on; const t=ctx.currentTime;
-  live.lp.frequency.cancelScheduledValues(t); live.lp.frequency.setTargetAtTime(on?CLEAR:MUFF,t,on?.03:.09);
-  live.bg.gain.cancelScheduledValues(t); live.bg.gain.setTargetAtTime(on?1:.75,t,.06);
+// 演奏トラックの聞こえ方：くっきり（clarity 1）⇔ こもる（0）。外すと0、押せるたびに+0.5（2回続けて戻る）
+const CLEAR=18000, MUFF=180, MUFF_GAIN=.35;
+function setClarity(c){
+  if(!live) return; c=Math.max(0,Math.min(1,c)); if(live.clarity===c) return; live.clarity=c; live.clear=c>=1; const t=ctx.currentTime;
+  const f=MUFF*Math.pow(CLEAR/MUFF,c), gn=MUFF_GAIN+(1-MUFF_GAIN)*c;
+  live.lp.frequency.cancelScheduledValues(t); live.lp.frequency.setTargetAtTime(f,t,c>0?.05:.08);
+  live.bg.gain.cancelScheduledValues(t); live.bg.gain.setTargetAtTime(gn,t,.06);
 }
-
 // ゲームの状態
 let G=null, loading=false;
 const JP=.07, JG=.15; // 判定（秒）
@@ -441,7 +441,7 @@ async function start(lv){
   const bs=ctx.createBufferSource(); bs.buffer=st.band; const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=CLEAR; lp.Q.value=.7;
   const bg=ctx.createGain(); bs.connect(lp); lp.connect(bg); bg.connect(out);
   vs.start(at); bs.start(at);
-  live={vs,bs,lp,bg,out,clear:true};
+  live={vs,bs,lp,bg,out,clear:true,clarity:1};
   for(let i=0;i<4;i++) click(T0-(4-i)*spb,i===0);
   const notes=buildNotes(lv).map(n=>({t:T0+n.beat*spb,l:n.l,st:0}));
   const end=T0+SONG.chords.length*4*spb;
@@ -457,9 +457,9 @@ function judge(n,dt){
   G.msg={t:performance.now(),s:n.st===1?"ぴったり":"いいね",l:n.l};
   G.fx.push({x:n.l*LW+LW/2,y:HITY,t:performance.now(),c:LANES[n.l].c});
   if(G.stars.length<140) G.stars.push({x:Math.random()*W,y:Math.random()*(HITY-60),r:Math.random()*1.6+.6,p:Math.random()*6,born:performance.now()});
-  setClear(true);
+  setClarity(live?live.clarity+.5:1);
 }
-function missed(n){ n.st=3; G.miss++; G.combo=0; G.msg={t:performance.now(),s:"ミス",l:n.l}; setClear(false); }
+function missed(n){ n.st=3; G.miss++; G.combo=0; G.msg={t:performance.now(),s:"ミス",l:n.l}; setClarity(0); }
 function press(l){
   pads[l].classList.add('on'); setTimeout(()=>pads[l].classList.remove('on'),90);
   if(!ctx||!G||G.over) return;
@@ -481,7 +481,7 @@ function showOv(t,p,stats){
   ovB.innerHTML='<button class="pk" data-lv="easy">やさしい</button><button data-lv="normal">ふつう</button>';
 }
 function finish(){
-  G.over=true; setClear(true);
+  G.over=true; setClarity(1);
   const tot=G.notes.length, sc=Math.round((G.perfect+G.good*.6)/tot*100);
   const [t,p]=sc>=95?["ぐっすり寝落ち","最後まで気持ちよく弾けました。おやすみなさい。"]:sc>=80?["すやすや","いい感じ。もうまぶたが重たいはず。"]:sc>=60?["うとうと","あと少しで眠れそう。もう1曲どう？"]:["まだ眠れない…","目がさえちゃった。もう1回弾いてみよう。"];
   showOv(t,`ねおち度 ${sc}%（${G.lv==='easy'?'やさしい':'ふつう'}）`,
@@ -528,8 +528,8 @@ function draw(){
     // 判定の文字
     if(G.msg&&pnow-G.msg.t<500){ g.globalAlpha=1-(pnow-G.msg.t)/500; g.fillStyle=G.msg.s==="ミス"?'#9aa0c8':'#fff'; g.font='400 26px "Yomogi",sans-serif'; g.textAlign='center'; g.fillText(G.msg.s,G.msg.l*LW+LW/2,HITY-60); g.globalAlpha=1; }
     // 演奏がこもっている間は、画面にもや
-    const fogA=live?Math.max(0,Math.min(1,(CLEAR-live.lp.frequency.value)/(CLEAR-MUFF))):0;
-    if(fogA>.02&&!G.over){ g.fillStyle=`rgba(150,160,220,${.16*fogA})`; g.fillRect(0,0,W,H); }
+    const fogA=live?1-live.clarity:0;
+    if(fogA>.02&&!G.over){ g.fillStyle=`rgba(150,160,220,${.22*fogA})`; g.fillRect(0,0,W,H); }
     // 上の表示（音符より手前）
     g.fillStyle='rgba(18,22,58,.75)'; g.fillRect(0,0,W,46);
     g.fillStyle='rgba(255,255,255,.9)'; g.font='700 14px "Zen Maru Gothic",sans-serif'; g.textAlign='left'; g.textBaseline='top';
